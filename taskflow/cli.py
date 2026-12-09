@@ -21,6 +21,7 @@ def build_parser():
     sub.add_parser("delete", help="supprimer une tâche").add_argument(
         "id", type=int
     )
+    sub.add_parser("stats", help="afficher les statistiques")
     return parser
 
 
@@ -40,6 +41,12 @@ def main(argv=None):
         tk.delete_task(data, args.id)
         save_tasks(data)
         print(f"Tâche #{args.id} supprimée")
+    elif args.command == "stats":
+        counts = tk.stats(data)
+        print(
+            f"Total : {counts['total']} | Terminées : {counts['done']} | "
+            f"Restantes : {counts['pending']}"
+        )
 
 
 if __name__ == "__main__":
