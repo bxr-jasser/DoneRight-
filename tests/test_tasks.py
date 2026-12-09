@@ -21,3 +21,32 @@ def test_list_pending():
     tk.add_task(data, "B")
     data[0]["done"] = True
     assert len(tk.list_tasks(data, only_pending=True)) == 1
+
+
+def test_delete_task():
+    data = []
+    task = tk.add_task(data, "A")
+    assert tk.delete_task(data, task["id"]) == task
+    assert data == []
+
+
+def test_delete_task_inexistante():
+    with pytest.raises(KeyError):
+        tk.delete_task([], 42)
+
+
+def test_delete_command(monkeypatch, capsys):
+    data = [tk.add_task([], "A")]
+    monkeypatch.setattr("taskflow.cli.load_tasks", lambda: data)
+    saved = []
+    monkeypatch.setattr(
+        "taskflow.cli.save_tasks",
+        lambda tasks: saved.append(list(tasks)),
+    )
+
+    from taskflow.cli import main
+
+    main(["delete", "1"])
+
+    assert saved == [[]]
+    assert "Tâche #1 supprimée" in capsys.readouterr().out
