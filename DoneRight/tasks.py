@@ -44,3 +44,10 @@ def stats(tasks):
         "done": done,
         "pending": len(tasks) - done,
     }
+
+def search_tasks(tasks, keyword):
+    """Retourne les tâches dont le titre contient le mot-clé (insensible à la casse)."""
+    needle = keyword.strip().lower()
+    if not needle:
+        return []
+    return [t for t in tasks if needle in t["title"].lower()]
