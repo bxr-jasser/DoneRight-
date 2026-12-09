@@ -1,6 +1,6 @@
 import pytest
 
-from taskflow import tasks as tk
+from DoneRight import tasks as tk
 
 
 def test_add_task():
@@ -37,14 +37,14 @@ def test_delete_task_inexistante():
 
 def test_delete_command(monkeypatch, capsys):
     data = [tk.add_task([], "A")]
-    monkeypatch.setattr("taskflow.cli.load_tasks", lambda: data)
+    monkeypatch.setattr("DoneRight.cli.load_tasks", lambda: data)
     saved = []
     monkeypatch.setattr(
-        "taskflow.cli.save_tasks",
+        "DoneRight.cli.save_tasks",
         lambda tasks: saved.append(list(tasks)),
     )
 
-    from taskflow.cli import main
+    from DoneRight.cli import main
 
     main(["delete", "1"])
 
@@ -67,9 +67,9 @@ def test_stats_counts_done_and_pending():
 def test_stats_command(monkeypatch, capsys):
     data = [tk.add_task([], "A"), tk.add_task([], "B")]
     data[0]["done"] = True
-    monkeypatch.setattr("taskflow.cli.load_tasks", lambda: data)
+    monkeypatch.setattr("DoneRight.cli.load_tasks", lambda: data)
 
-    from taskflow.cli import main
+    from DoneRight.cli import main
 
     main(["stats"])
 

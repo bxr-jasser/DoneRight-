@@ -1,8 +1,8 @@
 # DoneRight
 
-DoneRight est le dépôt de notre mini-projet DevOps : un gestionnaire de tâches
-en ligne de commande écrit en Python. L'application utilise le module
-`taskflow` et conserve les tâches dans `tasks.json`, dans le dossier courant.
+DoneRight est notre mini-projet DevOps : un gestionnaire de tâches en ligne de
+commande écrit en Python. Le code se trouve dans le paquet `DoneRight` et les
+tâches sont conservées dans `tasks.json`, dans le dossier courant.
 
 **Nour el houda fria · manel awled ali · ghassen ghrairi · Mehri jasser**
 
@@ -21,12 +21,12 @@ python -m venv .venv
 ## Essayer les commandes disponibles
 
 ```powershell
-python -m taskflow.cli add "Réviser Git" --priority haute
-python -m taskflow.cli add "Relire le TD"
-python -m taskflow.cli list
-python -m taskflow.cli stats
-python -m taskflow.cli delete 2
-python -m taskflow.cli stats
+python -m DoneRight.cli add "Réviser Git" --priority haute
+python -m DoneRight.cli add "Relire le TD"
+python -m DoneRight.cli list
+python -m DoneRight.cli stats
+python -m DoneRight.cli delete 2
+python -m DoneRight.cli stats
 ```
 
 Les priorités possibles sont `basse`, `normale` et `haute` ; la priorité par
@@ -38,9 +38,9 @@ Les fonctions `delete` et `stats` sont intégrées. Les commandes `done` et
 Après leur intégration, le scénario complet prévu est :
 
 ```powershell
-python -m taskflow.cli done 1
-python -m taskflow.cli list --pending
-python -m taskflow.cli search "GIT"
+python -m DoneRight.cli done 1
+python -m DoneRight.cli list --pending
+python -m DoneRight.cli search "GIT"
 ```
 
 ## Intégration Git

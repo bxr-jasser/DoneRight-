@@ -1,12 +1,12 @@
 import argparse
 
-from taskflow import tasks as tk
-from taskflow.storage import load_tasks, save_tasks
+from DoneRight import tasks as tk
+from DoneRight.storage import load_tasks, save_tasks
 
 
 def build_parser():
     parser = argparse.ArgumentParser(
-        prog="taskflow",
+        prog="DoneRight",
         description="Gestionnaire de tâches",
     )
     sub = parser.add_subparsers(dest="command", required=True)

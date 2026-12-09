@@ -1,0 +1,1 @@
+"""DoneRight application package."""
