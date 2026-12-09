@@ -34,3 +34,13 @@ def delete_task(tasks, task_id):
         if task["id"] == task_id:
             return tasks.pop(index)
     raise KeyError(f"Tâche #{task_id} introuvable")
+
+
+def stats(tasks):
+    """Return total, completed, and pending task counts."""
+    done = sum(task["done"] for task in tasks)
+    return {
+        "total": len(tasks),
+        "done": done,
+        "pending": len(tasks) - done,
+    }
