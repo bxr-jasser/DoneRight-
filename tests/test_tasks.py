@@ -50,3 +50,29 @@ def test_delete_command(monkeypatch, capsys):
 
     assert saved == [[]]
     assert "Tâche #1 supprimée" in capsys.readouterr().out
+
+
+def test_stats_empty():
+    assert tk.stats([]) == {"total": 0, "done": 0, "pending": 0}
+
+
+def test_stats_counts_done_and_pending():
+    data = []
+    tk.add_task(data, "A")
+    tk.add_task(data, "B")
+    data[0]["done"] = True
+    assert tk.stats(data) == {"total": 2, "done": 1, "pending": 1}
+
+
+def test_stats_command(monkeypatch, capsys):
+    data = [tk.add_task([], "A"), tk.add_task([], "B")]
+    data[0]["done"] = True
+    monkeypatch.setattr("taskflow.cli.load_tasks", lambda: data)
+
+    from taskflow.cli import main
+
+    main(["stats"])
+
+    assert capsys.readouterr().out.strip() == (
+        "Total : 2 | Terminées : 1 | Restantes : 1"
+    )
