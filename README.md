@@ -20,12 +20,14 @@ python -m venv .venv
 ```powershell
 python -m taskflow.cli add "Réviser Git" --priority haute
 python -m taskflow.cli list
+python -m taskflow.cli delete 1
 ```
 
 Priorities are `basse`, `normale`, and `haute`. The default is `normale`.
 
-The team will implement `done`, `delete`, `search`, and `stats` on feature
-branches and integrate them through pull requests.
+The `delete` command is implemented on its feature branch. The team will add
+`done`, `search`, and `stats` through separate feature branches and pull
+requests.
 
 ## Tests
 
