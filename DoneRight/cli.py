@@ -22,6 +22,8 @@ def build_parser():
         "id", type=int
     )
     sub.add_parser("stats", help="afficher les statistiques")
+    p_search = sub.add_parser("search", help="rechercher des tâches par mot-clé")
+    p_search.add_argument("keyword", help="mot-clé à rechercher dans le titre")
     return parser
 
 
@@ -47,6 +49,14 @@ def main(argv=None):
             f"Total : {counts['total']} | Terminées : {counts['done']} | "
             f"Restantes : {counts['pending']}"
         )
+    elif args.command == "search":
+        matches = tk.search_tasks(data, args.keyword)
+        if not matches:
+            print(f"Aucune tâche trouvée pour '{args.keyword}'.")
+            return
+        for t in matches:
+            mark = "x" if t["done"] else " "
+            print(f"[{mark}] #{t['id']} ({t['priority']}) {t['title']} [{t['created']}]")
 
 
 if __name__ == "__main__":
