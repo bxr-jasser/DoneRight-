@@ -39,10 +39,6 @@ def main(argv=None):
         for task in tk.list_tasks(data, args.pending):
             mark = "x" if task["done"] else " "
             print(f"[{mark}] #{task['id']} {task['title']} ({task['priority']})")
-    elif args.command == "delete":
-        tk.delete_task(data, args.id)
-        save_tasks(data)
-        print(f"Tâche #{args.id} supprimée")
     elif args.command == "stats":
         counts = tk.stats(data)
         print(
