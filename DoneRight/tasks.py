@@ -28,7 +28,12 @@ def list_tasks(tasks, only_pending=False):
     return list(tasks)
 
 
-#def delete_task(tasks, task_id):
+def delete_task(tasks, task_id):
+    """Remove a task from the list and return it."""
+    for index, task in enumerate(tasks):
+        if task["id"] == task_id:
+            return tasks.pop(index)
+    raise KeyError(f"Tâche #{task_id} introuvable")
     
 
 
