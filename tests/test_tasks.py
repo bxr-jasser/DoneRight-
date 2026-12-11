@@ -76,3 +76,54 @@ def test_stats_command(monkeypatch, capsys):
     assert capsys.readouterr().out.strip() == (
         "Total : 2 | Terminées : 1 | Restantes : 1"
     )
+
+
+def test_export_csv_empty(tmp_path):
+    from DoneRight.storage import export_csv
+
+    target = tmp_path / "tasks.csv"
+    export_csv([], target)
+
+    assert target.read_text(encoding="utf-8").splitlines() == [
+        "id,title,priority,done,created"
+    ]
+
+
+def test_export_csv_with_tasks(tmp_path):
+    import csv
+
+    from DoneRight.storage import export_csv
+
+    data = []
+    tk.add_task(data, "Réviser Git", "haute")
+    tk.add_task(data, "Relire le TD, chapitre 2")
+    data[0]["done"] = True
+    target = tmp_path / "tasks.csv"
+
+    export_csv(data, target)
+
+    with open(target, encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file))
+    assert len(rows) == 2
+    assert rows[0] == {
+        "id": "1",
+        "title": "Réviser Git",
+        "priority": "haute",
+        "done": "True",
+        "created": data[0]["created"],
+    }
+    assert rows[1]["title"] == "Relire le TD, chapitre 2"
+    assert rows[1]["done"] == "False"
+
+
+def test_export_command(monkeypatch, capsys, tmp_path):
+    data = [tk.add_task([], "A")]
+    monkeypatch.setattr("DoneRight.cli.load_tasks", lambda: data)
+    target = tmp_path / "out.csv"
+
+    from DoneRight.cli import main
+
+    main(["export", "--output", str(target)])
+
+    assert target.exists()
+    assert "1 tâche(s) exportée(s)" in capsys.readouterr().out

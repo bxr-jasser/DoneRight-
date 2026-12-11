@@ -27,6 +27,7 @@ python -m DoneRight.cli list
 python -m DoneRight.cli stats
 python -m DoneRight.cli delete 2
 python -m DoneRight.cli stats
+python -m DoneRight.cli export
 ```
 
 Les priorités possibles sont `basse`, `normale` et `haute` ; la priorité par
@@ -42,6 +43,28 @@ python -m DoneRight.cli done 1
 python -m DoneRight.cli list --pending
 python -m DoneRight.cli search "GIT"
 ```
+
+## Exporter les tâches en CSV
+
+La commande `export` écrit toutes les tâches dans un fichier CSV (encodage
+UTF-8). Par défaut, le fichier s'appelle `tasks.csv` et il est créé dans le
+dossier courant ; l'option `--output` permet de choisir un autre nom.
+
+```powershell
+python -m DoneRight.cli export
+python -m DoneRight.cli export --output sauvegarde.csv
+```
+
+Colonnes : `id`, `title`, `priority`, `done` (`True` ou `False`) et `created`.
+Exemple de contenu :
+
+```csv
+id,title,priority,done,created
+1,Réviser Git,haute,True,2026-12-11
+2,Relire le TD,normale,False,2026-12-11
+```
+
+Un export sans tâche produit un fichier contenant seulement la ligne d'en-tête.
 
 ## Intégration Git
 
@@ -64,4 +87,4 @@ auront été créés dans ce dépôt.
 python -m pytest -q
 ```
 
-Vérification actuelle : **9 tests réussis**.
+Vérification actuelle : **12 tests réussis**.
