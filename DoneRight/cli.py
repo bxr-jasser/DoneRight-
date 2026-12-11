@@ -1,7 +1,7 @@
 import argparse
 
 from DoneRight import tasks as tk
-from DoneRight.storage import load_tasks, save_tasks
+from DoneRight.storage import DEFAULT_EXPORT_FILE, export_csv, load_tasks, save_tasks
 
 
 def build_parser():
@@ -24,6 +24,8 @@ def build_parser():
     sub.add_parser("stats", help="afficher les statistiques")
     p_search = sub.add_parser("search", help="rechercher des tâches par mot-clé")
     p_search.add_argument("keyword", help="mot-clé à rechercher dans le titre")
+    p_export = sub.add_parser("export", help="exporter les tâches en CSV")
+    p_export.add_argument("--output", default=str(DEFAULT_EXPORT_FILE))
     return parser
 
 
@@ -59,6 +61,9 @@ def main(argv=None):
         for t in matches:
             mark = "x" if t["done"] else " "
             print(f"[{mark}] #{t['id']} ({t['priority']}) {t['title']} [{t['created']}]")
+    elif args.command == "export":
+        export_csv(data, args.output)
+        print(f"{len(data)} tâche(s) exportée(s) vers {args.output}")
 
 
 if __name__ == "__main__":
